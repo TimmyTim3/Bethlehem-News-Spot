@@ -1,29 +1,19 @@
-from flask import Flask, render_template
-from models import db, Article
+from flask import Flask
+from config import Config
+from models import db
+from routes.home import home
+from routes.admin import admin
 
 app = Flask(__name__)
-
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///news.db"
+app.config.from_object(Config)
 
 db.init_app(app)
 
 with app.app_context():
     db.create_all()
 
-@app.route("/")
-
-def home():
-
-    articles = Article.query.order_by(Article.id.desc()).all()
-
-    return render_template(
-        "index.html",
-        articles=articles
-    )
+app.register_blueprint(home)
+app.register_blueprint(admin)
 
 if __name__ == "__main__":
-
-    app.run(
-        host="0.0.0.0",
-        debug=True
-    )
+    app.run(debug=True)
