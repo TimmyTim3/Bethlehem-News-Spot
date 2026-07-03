@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Bethlehem News Spot</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Bethlehem Newsroom Dashboard</h2>
+            <a href="{{ url_for('admin.logout') }}" class="btn btn-danger">Logout</a>
+        </div>
+        
+        <div class="card shadow-sm p-4">
+            <h4>Success! You are securely logged in.</h4>
+            <p class="text-muted">This is your restricted admin zone. Soon, we will add your buttons here to create, edit, and delete news articles.</p>
+        </div>
+    </div>
+</body>
+</html>
+
